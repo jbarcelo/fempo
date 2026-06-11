@@ -1,9 +1,11 @@
 from django.db import models
 from django.urls import reverse
+from django.db.models import UniqueConstraint
+from django.db.models.functions import Lower
 
 class Worksite(models.Model):
     """Represents a Worksite"""
-    name = models.CharField(max_length=20, unique=true, help_text='Enter Worksite name')
+    name = models.CharField(max_length=20, unique=True, help_text='Enter Worksite name')
     contact_person = models.CharField(max_length=20, help_text='Enter contact person')
     contact_email = models.CharField(max_length=20, help_text='Enter contact email')
 
@@ -11,7 +13,7 @@ class Worksite(models.Model):
         ordering = ['name']
         constraints = [
             UniqueConstraint(
-                Lower(name),
+                Lower('name'),
                 name='worksite_name_case_insensitive_unique',
                 violation_error_message='Name already exists (case insensitive match)'
             )
