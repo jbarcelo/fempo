@@ -7,7 +7,7 @@ class Worksite(models.Model):
     """Represents a Worksite"""
     name = models.CharField(max_length=20, unique=True, help_text='Enter Worksite name')
     contact_person = models.CharField(max_length=20, help_text='Enter contact person')
-    contact_email = models.CharField(max_length=20, help_text='Enter contact email')
+    contact_email = models.EmailField(max_length=20, help_text='Enter contact email')
 
     class Meta:
         ordering = ['name']
