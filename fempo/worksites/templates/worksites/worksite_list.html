@@ -1,0 +1,13 @@
+{% extends "base_generic.html" %} {% block content %}
+<h1>Worksite List</h1>
+{% if worksite_list %}
+<ul>
+  {% for worksite in worksite_list %}
+  <li>
+    <a href="{{ worksite.get_absolute_url }}">{{ worksite.name }}</a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No worksites.</p>
+{% endif %} {% endblock %}

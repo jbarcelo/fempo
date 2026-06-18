@@ -1,6 +1,6 @@
 from django.shortcuts import render
-
 from .models import Worksite
+from django.views import generic
 
 def index(request):
 
@@ -11,3 +11,10 @@ def index(request):
     }
 
     return render(request, 'index.html', context=context)
+
+class WorksiteListView(generic.ListView):
+    model = Worksite
+
+class WorksiteDetailView(generic.DetailView):
+    model = Worksite
+
